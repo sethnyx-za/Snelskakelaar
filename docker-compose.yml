@@ -1,6 +1,9 @@
 services:
   snelskakelaar:
-    build: .
+    # Prebuilt image published by GitHub Actions (GHCR). Portainer just
+    # pulls it — no build step on the host, so no "/.docker" build error.
+    image: ghcr.io/sethnyx-za/snelskakelaar:latest
+    pull_policy: always
     container_name: snelskakelaar
     ports:
       # Host port is configurable. Set HOST_PORT in Portainer's
