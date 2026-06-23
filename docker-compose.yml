@@ -3,5 +3,7 @@ services:
     build: .
     container_name: snelskakelaar
     ports:
-      - "8080:80"
+      # Host port is configurable. Set HOST_PORT in Portainer's
+      # "Environment variables" (or a .env file); defaults to 8080.
+      - "${HOST_PORT:-8080}:80"
     restart: unless-stopped

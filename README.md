@@ -30,12 +30,40 @@ git pull
 docker compose up -d --build      # rebuilds with the latest files
 ```
 
+### Custom port
+
+The host port is set by the `HOST_PORT` variable (default `8080`):
+
+```bash
+HOST_PORT=9000 docker compose up -d --build   # -> http://localhost:9000
+# or copy .env.example to .env and set it there
+```
+
 Or without compose:
 
 ```bash
 docker build -t snelskakelaar .
-docker run -d --restart unless-stopped -p 8080:80 --name snelskakelaar snelskakelaar
+docker run -d --restart unless-stopped -p 9000:80 --name snelskakelaar snelskakelaar
 ```
+
+### Run in Portainer (Git stack — pull-to-update)
+
+1. **Stacks → Add stack**, name it `snelskakelaar`.
+2. Build method: **Repository**.
+3. Repository URL: `https://github.com/sethnyx-za/Snelskakelaar`
+4. Repository reference: `refs/heads/main`
+5. Compose path: `docker-compose.yml`
+6. Under **Environment variables**, add `HOST_PORT` = your chosen port (e.g. `9000`).
+7. (Optional) Enable **Automatic updates** (poll the repo or use the webhook)
+   so Portainer re-pulls and redeploys whenever you push.
+8. **Deploy the stack.** Open `http://<host-ip>:<HOST_PORT>`.
+
+To update later: push to GitHub, then in Portainer open the stack and click
+**Pull and redeploy** (enable *re-pull image / rebuild*), or let automatic
+updates do it.
+
+> Portainer builds the image from the `Dockerfile` in the repo, so the build
+> step happens on your Portainer host — no separate registry needed.
 
 > Served over `http://localhost`, the **Copy** button works (localhost is a
 > secure context), unlike opening the raw `index.html` via `file://`.
