@@ -1,0 +1,10 @@
+.git
+.gitignore
+.dockerignore
+Dockerfile
+docker-compose.yml
+README.md
+Examples/
+.claude/
+.DS_Store
+**/.DS_Store

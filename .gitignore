@@ -1,0 +1,9 @@
+# Real / personal data — never publish to the public repo
+Examples/
+
+# OS + editor noise
+.DS_Store
+**/.DS_Store
+
+# Tooling
+.claude/

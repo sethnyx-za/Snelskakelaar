@@ -1,0 +1,7 @@
+services:
+  snelskakelaar:
+    build: .
+    container_name: snelskakelaar
+    ports:
+      - "8080:80"
+    restart: unless-stopped

@@ -1,0 +1,6 @@
+Code;Description;Qty;Note;
+A001;Widget standard;10;ok;
+A002;Bolt 5mm;250;has semicolon;
+A003;Cable long;5;has newline;
+A004;Spaced out;3;extra spaces;
+A005;Plain;42;;
